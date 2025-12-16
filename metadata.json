@@ -1,0 +1,5 @@
+{
+  "name": "filehost",
+  "description": "Secure, high-capacity file hosting with a minimal aesthetic. Upload up to 10GB per file with 30-day retention.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,38 @@
+
+import React from 'react';
+import { APP_NAME } from '../constants';
+import { Logo } from './Logo';
+
+interface HeaderProps {
+  onLogout?: () => void;
+  userEmail?: string;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onLogout, userEmail }) => {
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-neutral-900 bg-black/80 backdrop-blur-md">
+      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {/* Sizing matched to ~28px for header standard */}
+          <Logo className="w-7 h-7" />
+          {/* Text is Blue (Primary-500) as requested */}
+          <span className="text-primary-500 font-bold tracking-tight text-lg">{APP_NAME}</span>
+        </div>
+        
+        {userEmail && (
+          <div className="flex items-center gap-6">
+            <span className="text-xs text-neutral-500 font-mono hidden sm:inline-block border border-neutral-900 rounded px-2 py-1 bg-neutral-950">
+              {userEmail}
+            </span>
+            <button 
+              onClick={onLogout}
+              className="text-xs font-medium text-neutral-500 hover:text-primary-500 transition-colors"
+            >
+              Log out
+            </button>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+};
