@@ -10,7 +10,8 @@ import { connectToDB, FileModel } from '@/lib/db-direct';
 async function getFile(id: string): Promise<FileMetadata | null> {
     try {
         await connectToDB();
-        const file = await FileModel.findOne({ shortId: id }).lean();
+        // FIX: Cast to 'any' to stop TypeScript from thinking this is an Array.
+        const file = await FileModel.findOne({ shortId: id }).lean() as any;
         
         if (!file) return null;
 
