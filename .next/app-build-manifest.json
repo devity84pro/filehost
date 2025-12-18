@@ -16,16 +16,6 @@
       "static/chunks/main-app.js",
       "static/chunks/app/template.js"
     ],
-    "/login/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/login/page.js"
-    ],
-    "/dmca/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/dmca/page.js"
-    ],
     "/docs/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",

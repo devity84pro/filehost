@@ -62,8 +62,8 @@ const FileIcon = ({ file }: { file: FileMetadata }) => {
   let iconPath = "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"; // Default file
   
   return (
-    <div className="w-full h-full flex items-center justify-center bg-neutral-900 border border-neutral-800 transition-colors duration-200">
-      <svg className="w-5 h-5 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <div className="w-full h-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 transition-colors duration-200">
+      <svg className="w-5 h-5 text-neutral-600 dark:text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={iconPath} />
       </svg>
     </div>
@@ -122,7 +122,7 @@ const DropZone = ({
     fileCount?: number 
 }) => {
     return (
-        <div className={`relative w-full h-full min-h-[600px] flex flex-col items-center justify-center rounded-3xl transition-all duration-300 ${active ? 'bg-black/90 border-[3px] border-dashed border-primary-600 backdrop-blur-md' : 'bg-transparent border-0'}`}>
+        <div className={`relative w-full h-full min-h-[600px] flex flex-col items-center justify-center rounded-3xl transition-all duration-300 ${active ? 'bg-white/90 dark:bg-black/90 border-[3px] border-dashed border-primary-600 backdrop-blur-md' : 'bg-transparent border-0'}`}>
             
             {/* Active Drag Overlay Markers */}
             {active && (
@@ -145,7 +145,7 @@ const DropZone = ({
                 </div>
 
                 {/* HEADING: Matches Rootz Typography */}
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 tracking-tight leading-tight">
+                <h2 className="text-3xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-8 tracking-tight leading-tight">
                     {active ? (
                         <span className="text-primary-400">Release to upload</span>
                     ) : (
@@ -167,7 +167,7 @@ const DropZone = ({
                         <Button 
                             variant="secondary" 
                             onClick={onRemoteClick} 
-                            className="px-6 py-3 !rounded-2xl border-neutral-800 bg-neutral-900 text-white hover:bg-neutral-800 font-medium text-sm min-w-[140px]"
+                            className="px-6 py-3 !rounded-2xl border-neutral-300 dark:border-neutral-800 bg-neutral-200 dark:bg-neutral-900 text-neutral-900 dark:text-white hover:bg-neutral-300 dark:hover:bg-neutral-800 font-medium text-sm min-w-[140px]"
                         >
                             Remote Upload
                         </Button>
@@ -184,10 +184,10 @@ const DropZone = ({
                 {/* FOOTER TEXT */}
                 {!active && (
                     <div className="space-y-1">
-                        <p className="text-neutral-500 text-sm">
+                        <p className="text-neutral-600 dark:text-neutral-500 text-sm">
                             Built by creators, for creators. Shaped by user feedback.
                         </p>
-                        <a href="/docs" className="text-neutral-500 hover:text-white text-sm flex items-center justify-center gap-1 transition-colors">
+                        <a href="/docs" className="text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white text-sm flex items-center justify-center gap-1 transition-colors">
                             Read the FAQ <ArrowRightIcon className="w-3 h-3" />
                         </a>
                     </div>
@@ -474,7 +474,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row min-h-[calc(100vh-64px)] bg-black relative">
+    <div className="flex flex-col md:flex-row min-h-[calc(100vh-64px)] bg-white dark:bg-black relative">
       
       {/* --- DRAG OVERLAY --- */}
       <AnimatePresence>
@@ -484,7 +484,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 // UPDATED: z-[100] to cover the Sticky Header (z-50)
-                className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-8 md:p-16"
+                className="fixed inset-0 z-[100] bg-white/80 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-8 md:p-16"
             >
                 <div className="w-full max-w-6xl h-full">
                     <DropZone 
@@ -499,7 +499,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
       </AnimatePresence>
       
       {/* Sidebar */}
-      <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-neutral-800 bg-black flex flex-col pt-6 z-20">
+      <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black flex flex-col pt-6 z-20">
          <div className="px-6 mb-8 hidden md:block">
             <Logo className="w-8 h-8 opacity-80" />
          </div>
@@ -508,7 +508,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                 <button 
                     key={tab}
                     onClick={() => setActiveTab(tab as Tab)}
-                    className={`relative flex items-center gap-3 px-3 py-2 text-sm font-bold tracking-tight rounded-md transition-colors w-full text-left ${activeTab === tab ? 'text-primary-500' : 'text-neutral-500 hover:text-white'}`}
+                    className={`relative flex items-center gap-3 px-3 py-2 text-sm font-bold tracking-tight rounded-md transition-colors w-full text-left ${activeTab === tab ? 'text-primary-500' : 'text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`}
                 >
                     {activeTab === tab && (
                         <motion.div 
@@ -529,7 +529,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
             {(user.role === 'staff' || user.role === 'superadmin') && (
                 <button 
                     onClick={() => setActiveTab('admin')}
-                    className={`relative flex items-center gap-3 px-3 py-2 text-sm font-bold tracking-tight rounded-md transition-colors w-full text-left mt-6 ${activeTab === 'admin' ? 'text-amber-500' : 'text-neutral-500 hover:text-amber-500'}`}
+                    className={`relative flex items-center gap-3 px-3 py-2 text-sm font-bold tracking-tight rounded-md transition-colors w-full text-left mt-6 ${activeTab === 'admin' ? 'text-amber-500' : 'text-neutral-600 dark:text-neutral-500 hover:text-amber-600 dark:hover:text-amber-500'}`}
                 >
                     {activeTab === 'admin' && (
                          <motion.div 
@@ -558,7 +558,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     exit={{ opacity: 0, y: -20, filter: 'blur(5px)' }}
                     className={`fixed top-4 right-4 z-50 px-4 py-2 rounded-md border text-sm font-mono shadow-2xl ${
-                        notification.type === 'error' ? 'bg-red-950 border-red-800 text-red-200' : 'bg-primary-950 border-primary-900 text-white'
+                        notification.type === 'error' ? 'bg-red-100 dark:bg-red-950 border-red-300 dark:border-red-800 text-red-700 dark:text-red-200' : 'bg-primary-100 dark:bg-primary-950 border-primary-300 dark:border-primary-900 text-primary-900 dark:text-white'
                     }`}
                 >
                     {notification.message}
@@ -580,8 +580,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                     {files.length > 0 && (
                         <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4 mb-8">
                             <div>
-                                <h1 className="text-xl font-bold text-white tracking-tight">Your Files</h1>
-                                <p className="text-neutral-500 text-xs font-mono mt-1">
+                                <h1 className="text-xl font-bold text-neutral-900 dark:text-white tracking-tight">Your Files</h1>
+                                <p className="text-neutral-600 dark:text-neutral-500 text-xs font-mono mt-1">
                                     MAX UPLOAD: {systemConfig.maxFileSizeGB}GB • RETENTION: {systemConfig.retentionDays} DAYS
                                 </p>
                             </div>
@@ -590,7 +590,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                 <Button 
                                     variant="secondary" 
                                     onClick={() => setShowEmbedSettings(!showEmbedSettings)}
-                                    className={`border border-neutral-800 ${showEmbedSettings ? 'bg-neutral-800 text-white' : ''}`}
+                                    className={`border border-neutral-300 dark:border-neutral-800 ${showEmbedSettings ? 'bg-neutral-200 dark:bg-neutral-800 text-neutral-900 dark:text-white' : ''}`}
                                 >
                                     <SparklesIcon className="w-4 h-4 mr-2" />
                                     Embed Spoofer
@@ -608,7 +608,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                             required
                                             autoFocus
                                             placeholder="https://..."
-                                            className="bg-black border border-neutral-700 rounded-md px-3 py-2 text-sm text-white w-full focus:outline-none focus:border-white font-mono transition-colors"
+                                            className="bg-white dark:bg-black border border-neutral-300 dark:border-neutral-700 rounded-md px-3 py-2 text-sm text-neutral-900 dark:text-white w-full focus:outline-none focus:border-neutral-900 dark:focus:border-white font-mono transition-colors"
                                             value={pullUrl}
                                             onChange={(e) => setPullUrl(e.target.value)}
                                         />
@@ -616,7 +616,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                         <button 
                                             type="button"
                                             onClick={() => setShowPullInput(false)}
-                                            className="text-neutral-500 hover:text-white px-2 transition-colors"
+                                            className="text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white px-2 transition-colors"
                                         >
                                             ✕
                                         </button>
@@ -647,48 +647,48 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                 exit={{ height: 0, opacity: 0 }}
                                 className="overflow-hidden mb-6"
                             >
-                                <div className="bg-neutral-900/30 border border-neutral-800 rounded-lg p-6">
+                                <div className="bg-neutral-100 dark:bg-neutral-900/30 border border-neutral-300 dark:border-neutral-800 rounded-lg p-6">
                                     <div className="flex items-center gap-2 mb-4">
                                         <SparklesIcon className="w-5 h-5 text-primary-500" />
-                                        <h3 className="text-white text-sm font-bold">Embed Spoofer / Chameleon</h3>
+                                        <h3 className="text-neutral-900 dark:text-white text-sm font-bold">Embed Spoofer / Chameleon</h3>
                                         <span className="text-[10px] bg-primary-900/30 text-primary-400 px-2 py-0.5 rounded border border-primary-900/50">STEALTH MODE</span>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-4">
                                             <div>
-                                                <label className="text-[10px] font-mono text-neutral-500 uppercase">Fake Title</label>
+                                                <label className="text-[10px] font-mono text-neutral-600 dark:text-neutral-500 uppercase">Fake Title</label>
                                                 <input 
                                                     type="text" 
                                                     placeholder="e.g. Nitro Gift"
                                                     value={embedMeta.title || ''}
                                                     onChange={(e) => setEmbedMeta({...embedMeta, title: e.target.value})}
-                                                    className="w-full bg-black border border-neutral-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-primary-500"
+                                                    className="w-full bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 rounded px-3 py-2 text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-primary-500"
                                                 />
                                             </div>
                                             <div>
-                                                <label className="text-[10px] font-mono text-neutral-500 uppercase">Fake Description</label>
+                                                <label className="text-[10px] font-mono text-neutral-600 dark:text-neutral-500 uppercase">Fake Description</label>
                                                 <input 
                                                     type="text" 
                                                     placeholder="e.g. Expires in 24 hours"
                                                     value={embedMeta.description || ''}
                                                     onChange={(e) => setEmbedMeta({...embedMeta, description: e.target.value})}
-                                                    className="w-full bg-black border border-neutral-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-primary-500"
+                                                    className="w-full bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 rounded px-3 py-2 text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-primary-500"
                                                 />
                                             </div>
                                             <div>
-                                                <label className="text-[10px] font-mono text-neutral-500 uppercase">Embed Color</label>
+                                                <label className="text-[10px] font-mono text-neutral-600 dark:text-neutral-500 uppercase">Embed Color</label>
                                                 <div className="flex gap-2">
                                                     <input 
                                                         type="color" 
                                                         value={embedMeta.color || '#3b82f6'}
                                                         onChange={(e) => setEmbedMeta({...embedMeta, color: e.target.value})}
-                                                        className="h-9 w-12 bg-black border border-neutral-800 rounded cursor-pointer"
+                                                        className="h-9 w-12 bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 rounded cursor-pointer"
                                                     />
                                                     <input 
                                                         type="text" 
                                                         value={embedMeta.color || '#3b82f6'}
                                                         onChange={(e) => setEmbedMeta({...embedMeta, color: e.target.value})}
-                                                        className="flex-1 bg-black border border-neutral-800 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-primary-500 font-mono"
+                                                        className="flex-1 bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 rounded px-3 py-2 text-sm text-neutral-900 dark:text-white focus:outline-none focus:border-primary-500 font-mono"
                                                     />
                                                 </div>
                                             </div>
@@ -737,7 +737,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                 <span>UPLOADING: {uploadProgress.fileName.toUpperCase()}</span>
                                 <span>{Math.round(uploadProgress.progress)}%</span>
                             </div>
-                            <div className="w-full bg-neutral-900 h-1 overflow-hidden">
+                            <div className="w-full bg-neutral-200 dark:bg-neutral-900 h-1 overflow-hidden">
                                 <motion.div 
                                     className="bg-primary-500 h-full"
                                     initial={{ width: 0 }}
@@ -762,32 +762,32 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                 <motion.div 
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+                                    className="fixed inset-0 z-50 bg-white/80 dark:bg-black/80 flex items-center justify-center p-4"
                                 >
-                                    <div className="bg-neutral-900 border border-neutral-800 p-6 rounded-2xl w-full max-w-lg">
-                                        <h3 className="text-white font-bold mb-4">Remote Upload</h3>
+                                    <div className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 p-6 rounded-2xl w-full max-w-lg">
+                                        <h3 className="text-neutral-900 dark:text-white font-bold mb-4">Remote Upload</h3>
                                         <form onSubmit={handleApiPull} className="flex gap-2">
                                             <input 
                                                 type="url" 
                                                 required
                                                 autoFocus
                                                 placeholder="https://example.com/file.zip"
-                                                className="flex-1 bg-black border border-neutral-800 rounded-md px-4 py-3 text-white focus:outline-none focus:border-primary-500 font-mono text-sm"
+                                                className="flex-1 bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 rounded-md px-4 py-3 text-neutral-900 dark:text-white focus:outline-none focus:border-primary-500 font-mono text-sm"
                                                 value={pullUrl}
                                                 onChange={(e) => setPullUrl(e.target.value)}
                                             />
                                             <Button type="submit">Pull</Button>
                                         </form>
-                                        <button onClick={() => setShowPullInput(false)} className="mt-4 text-xs text-neutral-500 hover:text-white">Cancel</button>
+                                        <button onClick={() => setShowPullInput(false)} className="mt-4 text-xs text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white">Cancel</button>
                                     </div>
                                 </motion.div>
                             )}
                         </div>
                     ) : (
                         /* FILE TABLE */
-                        <div className="border border-neutral-800 rounded-md overflow-hidden bg-black">
+                        <div className="border border-neutral-300 dark:border-neutral-800 rounded-md overflow-hidden bg-white dark:bg-black">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-neutral-950 border-b border-neutral-800 text-neutral-500 font-mono text-xs uppercase">
+                                <thead className="bg-neutral-100 dark:bg-neutral-950 border-b border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-500 font-mono text-xs uppercase">
                                 <tr>
                                     <th className="px-4 py-3 font-normal">Name</th>
                                     <th className="px-4 py-3 font-normal w-32">Size</th>
@@ -806,34 +806,34 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                     <motion.tr 
                                         key={file.id} 
                                         variants={itemVariants}
-                                        className="hover:bg-neutral-900/40 transition-colors group"
+                                        className="hover:bg-neutral-100 dark:hover:bg-neutral-900/40 transition-colors group"
                                     >
                                     <td className="px-4 py-3">
                                         <div className="flex items-center gap-3">
-                                        <div className="w-8 h-8 rounded-sm overflow-hidden border border-neutral-800 relative">
+                                        <div className="w-8 h-8 rounded-sm overflow-hidden border border-neutral-300 dark:border-neutral-800 relative">
                                             <FileIcon file={file} />
                                             {file.embed && (
-                                                <div className="absolute top-0 right-0 w-2 h-2 bg-primary-500 rounded-full border border-black" title="Embed Spoofed"></div>
+                                                <div className="absolute top-0 right-0 w-2 h-2 bg-primary-500 rounded-full border border-white dark:border-black" title="Embed Spoofed"></div>
                                             )}
                                         </div>
-                                        <span className="text-neutral-300 font-medium truncate max-w-[300px] group-hover:text-white transition-colors">{file.name}</span>
+                                        <span className="text-neutral-700 dark:text-neutral-300 font-medium truncate max-w-[300px] group-hover:text-neutral-900 dark:group-hover:text-white transition-colors">{file.name}</span>
                                         </div>
                                     </td>
-                                    <td className="px-4 py-3 text-neutral-500 font-mono text-xs">{formatBytes(file.size)}</td>
-                                    <td className="px-4 py-3 text-neutral-500 font-mono text-xs">{file.downloads}</td>
-                                    <td className="px-4 py-3 text-neutral-500 text-xs">{formatDate(file.uploadedAt)}</td>
+                                    <td className="px-4 py-3 text-neutral-600 dark:text-neutral-500 font-mono text-xs">{formatBytes(file.size)}</td>
+                                    <td className="px-4 py-3 text-neutral-600 dark:text-neutral-500 font-mono text-xs">{file.downloads}</td>
+                                    <td className="px-4 py-3 text-neutral-600 dark:text-neutral-500 text-xs">{formatDate(file.uploadedAt)}</td>
                                     <td className="px-4 py-3 text-right">
                                         <div className="flex items-center justify-end gap-2">
                                             <button 
                                                 onClick={() => copyToClipboard(file.url, file.id)}
-                                                className={`flex items-center justify-center p-2 rounded transition-all duration-200 ${justCopied === file.id ? 'bg-green-950/30 text-green-400' : 'text-neutral-500 hover:text-white hover:bg-neutral-800'}`}
+                                                className={`flex items-center justify-center p-2 rounded transition-all duration-200 ${justCopied === file.id ? 'bg-green-100 dark:bg-green-950/30 text-green-600 dark:text-green-400' : 'text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800'}`}
                                                 title="Copy Link"
                                             >
                                                 {justCopied === file.id ? <CheckIcon className="w-4 h-4" /> : <LinkIcon className="w-4 h-4" />}
                                             </button>
                                             
                                             <Menu as="div" className="relative inline-block text-left">
-                                                <Menu.Button className="flex items-center justify-center p-2 text-neutral-500 hover:text-white transition-colors rounded hover:bg-neutral-800">
+                                                <Menu.Button className="flex items-center justify-center p-2 text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors rounded hover:bg-neutral-200 dark:hover:bg-neutral-800">
                                                     <EllipsisVerticalIcon className="w-4 h-4" aria-hidden="true" />
                                                 </Menu.Button>
                                                 <Transition
@@ -845,13 +845,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                                     leaveFrom="transform opacity-100 scale-100"
                                                     leaveTo="transform opacity-0 scale-95"
                                                 >
-                                                    <Menu.Items className="absolute right-0 mt-2 w-48 bg-neutral-950 border border-neutral-800 shadow-xl focus:outline-none z-50 rounded-sm">
+                                                    <Menu.Items className="absolute right-0 mt-2 w-48 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 shadow-xl focus:outline-none z-50 rounded-sm">
                                                         <Menu.Item>
                                                             {({ active }) => (
                                                                 <a
                                                                     href={`/d/${file.id}`}
                                                                     target="_blank"
-                                                                    className={`block px-4 py-2 text-sm ${active ? 'bg-neutral-900 text-white' : 'text-neutral-400'}`}
+                                                                    className={`block px-4 py-2 text-sm ${active ? 'bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-white' : 'text-neutral-600 dark:text-neutral-400'}`}
                                                                 >
                                                                     View / Download
                                                                 </a>
@@ -896,7 +896,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                     className="max-w-4xl mx-auto"
                 >
                     <div className="mb-8 border-b border-neutral-800 pb-4">
-                        <h1 className="text-xl font-bold text-white tracking-tight">Settings</h1>
+                        <h1 className="text-xl font-bold text-neutral-900 dark:text-white tracking-tight">Settings</h1>
                     </div>
 
                     <div className="bg-black border border-neutral-800 rounded-md mb-8">

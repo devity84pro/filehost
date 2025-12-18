@@ -63,7 +63,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-white dark:bg-black flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-[380px]">
         
         <AnimatePresence mode="wait">
@@ -79,8 +79,8 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                 <div className="mb-6 opacity-90">
                     <Logo className="w-12 h-12" />
                 </div>
-                <h1 className="text-xl font-bold text-white mb-2 tracking-tight">{APP_NAME}</h1>
-                <p className="text-neutral-500 text-xs uppercase tracking-widest">Authorized Personnel Only</p>
+                <h1 className="text-xl font-bold text-neutral-900 dark:text-white mb-2 tracking-tight">{APP_NAME}</h1>
+                <p className="text-neutral-600 dark:text-neutral-500 text-xs uppercase tracking-widest">Authorized Personnel Only</p>
             </div>
 
             <form onSubmit={handleLoginSubmit} className="space-y-4">
@@ -90,7 +90,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-black border border-neutral-800 rounded-full px-4 py-3 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-sm font-mono"
+                        className="w-full bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 rounded-full px-4 py-3 text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-neutral-500 dark:focus:border-neutral-500 transition-colors text-sm font-mono"
                         placeholder="admin@voltzy.lol"
                     />
                 </div>

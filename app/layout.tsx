@@ -4,6 +4,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { Footer } from '@/components/Footer'
+import { ThemeProvider } from '@/contexts/ThemeContext'
 
 // 1. Configure Inter Font (UI)
 const interFont = Inter({ 
@@ -30,12 +31,30 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={`${interFont.variable} ${monoFont.variable} font-sans bg-black antialiased selection:bg-primary-500 selection:text-white flex flex-col min-h-screen`}>
-        <div className="flex-grow">
-          {children}
-        </div>
-        <Footer />
+    <html lang="en" data-theme="dark">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                const theme = localStorage.getItem('voltzy-theme') || 'dark';
+                if (['light', 'dark'].includes(theme)) {
+                  document.documentElement.setAttribute('data-theme', theme);
+                } else {
+                  document.documentElement.setAttribute('data-theme', 'dark');
+                }
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className={`${interFont.variable} ${monoFont.variable} font-sans bg-white dark:bg-black antialiased selection:bg-primary-500 selection:text-white flex flex-col min-h-screen`}>
+        <ThemeProvider>
+          <div className="flex-grow">
+            {children}
+          </div>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )

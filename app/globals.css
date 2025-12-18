@@ -8,32 +8,61 @@
   --background-end-rgb: 0, 0, 0;
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background-color: #000000;
+/* Dark theme (default) */
+[data-theme="dark"] {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
 }
 
-/* Custom scrollbar - Keep it minimal */
+/* Light theme */
+[data-theme="light"] {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background-color: rgb(var(--background-start-rgb));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar - Theme aware */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: rgb(var(--background-start-rgb));
 }
 ::-webkit-scrollbar-thumb {
   background: #262626;
   border-radius: 0px;
 }
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+}
 ::-webkit-scrollbar-thumb:hover {
   background: #404040;
 }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #a3a3a3;
+}
 
-/* Inputs autofill fix for dark theme */
+/* Inputs autofill fix - Theme aware */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 
 input:-webkit-autofill:focus, 
 input:-webkit-autofill:active{
     -webkit-box-shadow: 0 0 0 30px #171717 inset !important;
     -webkit-text-fill-color: white !important;
+}
+
+[data-theme="light"] input:-webkit-autofill,
+[data-theme="light"] input:-webkit-autofill:hover, 
+[data-theme="light"] input:-webkit-autofill:focus, 
+[data-theme="light"] input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #f5f5f5 inset !important;
+    -webkit-text-fill-color: #000000 !important;
 }

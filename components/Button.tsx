@@ -17,9 +17,9 @@ export const Button: React.FC<ButtonProps> = ({
   const variants = {
     // Professional: No heavy glow, just solid colors
     primary: "bg-primary-600 text-white border-primary-600 hover:bg-primary-500 hover:border-primary-500 shadow-sm",
-    secondary: "bg-black text-neutral-300 border-neutral-700 hover:border-neutral-500 hover:text-white hover:bg-neutral-900",
-    danger: "bg-red-950 text-red-400 border-red-900 hover:bg-red-900 hover:border-red-800",
-    ghost: "text-neutral-400 border-transparent hover:text-white hover:bg-neutral-900",
+    secondary: "bg-neutral-200 dark:bg-black text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-300 dark:hover:bg-neutral-900",
+    danger: "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-400 border-red-300 dark:border-red-900 hover:bg-red-200 dark:hover:bg-red-900 hover:border-red-400 dark:hover:border-red-800",
+    ghost: "text-neutral-600 dark:text-neutral-400 border-transparent hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900",
   };
 
   const widthClass = fullWidth ? "w-full" : "";

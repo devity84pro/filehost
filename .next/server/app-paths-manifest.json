@@ -1,6 +1,4 @@
 {
   "/page": "app/page.js",
-  "/login/page": "app/login/page.js",
-  "/dmca/page": "app/dmca/page.js",
   "/docs/page": "app/docs/page.js"
 }

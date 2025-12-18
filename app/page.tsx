@@ -40,14 +40,14 @@ export default function Home() {
 
   if (loading || !user) {
       return (
-          <div className="min-h-screen bg-black flex items-center justify-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-neutral-600"></div>
+          <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
+              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-neutral-300 dark:border-neutral-600"></div>
           </div>
       );
   }
 
   return (
-    <main className="min-h-screen bg-black">
+    <main className="min-h-screen bg-white dark:bg-black">
       <Header userEmail={user.email} onLogout={handleLogout} />
       <Dashboard user={user} onUserUpdate={handleUserUpdate} />
     </main>
