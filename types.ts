@@ -51,6 +51,16 @@ export interface AdminData {
   whitelist: string[];
 }
 
+export interface UserTableData {
+  email: string;
+  contactMethod: string | null;
+  username: string | null;
+  state: 'active' | 'pending' | 'approved' | 'rejected' | 'staff' | 'superadmin';
+  description: string | null;
+  joinDate: Date | string;
+  applicationId?: string; // Optional: only present for applications
+}
+
 export interface AnalyticsData {
   chartData: {
       date: string;

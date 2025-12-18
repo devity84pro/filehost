@@ -4,6 +4,7 @@ import { APP_NAME } from '../constants';
 import { Logo } from './Logo';
 import { Button } from './Button';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ThemeToggler } from './ThemeToggler';
 
 interface LoginProps {
   onLogin: (email: string, apiKey: string, isAdmin: boolean, role: string) => void;
@@ -83,6 +84,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black flex flex-col items-center justify-center p-4">
+      <ThemeToggler className="fixed top-4 left-4 z-[100]" />
       <div className="w-full max-w-[435px]">
         
         <AnimatePresence mode="wait">
@@ -149,8 +151,8 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
              transition={{ duration: 0.3 }}
           >
             <div className="mb-8 text-center">
-                <h1 className="text-xl sm:text-2xl font-semibold text-foreground leading-tight font-sans antialiased">Backstage Access</h1>
-                <p className="text-sm text-neutral-400">Apply for backstage access</p>
+                <h1 className="text-xl sm:text-2xl font-semibold text-black dark:text-white leading-tight font-sans antialiased">Backstage Access</h1>
+                <p className="text-sm text-neutral-600 dark:text-neutral-400">Apply for backstage access</p>
             </div>
 
             {successMsg ? (
@@ -171,7 +173,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                         required
                         value={applyEmail}
                         onChange={(e) => setApplyEmail(e.target.value)}
-                        className="w-full h-[42px] rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-white/20"
+                        className="w-full h-[42px] rounded-xl bg-white dark:bg-gradient-to-b dark:from-[#1a1a1a] dark:to-[#141414] border border-neutral-300 dark:border-white/10 px-4 py-3 text-[14px] font-medium text-black dark:text-[#ededed] placeholder:text-neutral-500 dark:placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-neutral-500 dark:focus:border-white/20"
                         placeholder="example@voltzy.gg"
                     />
 
@@ -179,7 +181,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                         required
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
-                        className="w-full h-[82px] rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-white/20 resize-none"
+                        className="w-full h-[82px] rounded-xl bg-white dark:bg-gradient-to-b dark:from-[#1a1a1a] dark:to-[#141414] border border-neutral-300 dark:border-white/10 px-4 py-3 text-[14px] font-medium text-black dark:text-[#ededed] placeholder:text-neutral-500 dark:placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-neutral-500 dark:focus:border-white/20 resize-none"
                         placeholder="Description of traffic source and website URL(s), may not be approved if the info isn't provided."
                     />
 
@@ -188,11 +190,11 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                             <button
                                 type="button"
                                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                className="w-full h-[42px] flex items-center justify-between rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] transition-colors duration-150 hover:border-white/20"
+                                className="w-full h-[42px] flex items-center justify-between rounded-xl bg-white dark:bg-gradient-to-b dark:from-[#1a1a1a] dark:to-[#141414] border border-neutral-300 dark:border-white/10 px-4 py-3 text-[14px] font-medium text-black dark:text-[#ededed] transition-colors duration-150 hover:border-neutral-500 dark:hover:border-white/20"
                             >
                                 {contactMethod || 'Contact'}
                                 <svg
-                                    className={`h-4 w-4 text-white/50 transition-transform duration-150 ${isDropdownOpen ? 'rotate-180' : ''}`}
+                                    className={`h-4 w-4 text-neutral-500 dark:text-white/50 transition-transform duration-150 ${isDropdownOpen ? 'rotate-180' : ''}`}
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -201,14 +203,14 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                                 </svg>
                             </button>
                             {isDropdownOpen && (
-                                <div className="absolute top-full left-0 right-0 mt-1 rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 overflow-hidden z-10">
+                                <div className="absolute top-full left-0 right-0 mt-1 rounded-xl bg-white dark:bg-gradient-to-b dark:from-[#1a1a1a] dark:to-[#141414] border border-neutral-300 dark:border-white/10 overflow-hidden z-10 shadow-lg">
                                     <button
                                         type="button"
                                         onClick={() => {
                                             setContactMethod('Telegram');
                                             setIsDropdownOpen(false);
                                         }}
-                                        className="w-full text-left text-[14px] font-medium text-[#ededed] hover:bg-white/15 active:bg-white/20 transition-colors duration-150 rounded-lg px-4 py-2"
+                                        className="w-full text-left text-[14px] font-medium text-black dark:text-[#ededed] hover:bg-neutral-100 dark:hover:bg-white/15 active:bg-neutral-200 dark:active:bg-white/20 transition-colors duration-150 rounded-lg px-4 py-2"
                                     >
                                         Telegram
                                     </button>
@@ -218,7 +220,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                                             setContactMethod('Discord');
                                             setIsDropdownOpen(false);
                                         }}
-                                        className="w-full text-left text-[14px] font-medium text-[#ededed] hover:bg-white/15 active:bg-white/20 transition-colors duration-150 rounded-lg px-4 py-2"
+                                        className="w-full text-left text-[14px] font-medium text-black dark:text-[#ededed] hover:bg-neutral-100 dark:hover:bg-white/15 active:bg-neutral-200 dark:active:bg-white/20 transition-colors duration-150 rounded-lg px-4 py-2"
                                     >
                                         Discord
                                     </button>
@@ -231,7 +233,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                             required
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className="w-full h-[42px] rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-white/20"
+                            className="w-full h-[42px] rounded-xl bg-white dark:bg-gradient-to-b dark:from-[#1a1a1a] dark:to-[#141414] border border-neutral-300 dark:border-white/10 px-4 py-3 text-[14px] font-medium text-black dark:text-[#ededed] placeholder:text-neutral-500 dark:placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-neutral-500 dark:focus:border-white/20"
                             placeholder="@username"
                         />
                     </div>
@@ -239,7 +241,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full h-[40px] bg-neutral-200 dark:bg-neutral-200 hover:bg-neutral-300 dark:hover:bg-neutral-300 text-black dark:text-black font-medium text-sm rounded-xl px-4 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full h-[40px] bg-black dark:bg-neutral-200 hover:bg-neutral-900 dark:hover:bg-neutral-300 text-white dark:text-black font-medium text-sm rounded-xl px-4 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isLoading ? 'Sending...' : 'Submit Application'}
                     </button>
@@ -248,7 +250,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                         <button 
                             type="button" 
                             onClick={() => setView('LOGIN')} 
-                            className="text-neutral-500 dark:text-neutral-500 hover:text-white dark:hover:text-white transition-colors text-xs"
+                            className="text-neutral-600 dark:text-neutral-500 hover:text-black dark:hover:text-white transition-colors text-xs"
                         >
                             Already have an account? <span className="underline">Login</span>
                         </button>

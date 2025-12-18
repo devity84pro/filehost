@@ -59,7 +59,7 @@ export const ThemeToggler = ({ className }: props) => {
   // Prevent hydration mismatch
   if (!mounted) {
     return (
-      <div className="fixed top-4 left-4 z-[100]">
+      <div className={className || "relative"}>
         <div className="w-10 h-10 rounded-full bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center shadow-sm border border-neutral-300/50 dark:border-neutral-700/50">
           <Moon className="w-5 h-5 text-neutral-600 dark:text-neutral-200" strokeWidth={1.5} />
         </div>
@@ -68,7 +68,7 @@ export const ThemeToggler = ({ className }: props) => {
   }
 
   return (
-    <div className="fixed top-4 left-4 z-[100]">
+    <div className={className || "relative"}>
       <button
         ref={buttonRef}
         onClick={changeTheme}

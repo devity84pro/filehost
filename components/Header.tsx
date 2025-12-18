@@ -11,18 +11,22 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onLogout, userEmail }) => {
   return (
-    <>
-      {/* Theme Toggle - Fixed Top Left */}
-      <ThemeToggler />
-      <header className="sticky top-0 z-50 w-full border-b border-neutral-200 dark:border-neutral-900 bg-white/80 dark:bg-black/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 w-full border-b border-neutral-200 dark:border-neutral-900 bg-white/80 dark:bg-black/80 backdrop-blur-md">
+      <div className="w-full h-16 flex items-center">
+        {/* Theme Toggle - Fixed at top-left, outside container */}
+        <div className="absolute left-4 top-1/2 -translate-y-1/2 z-10">
+          <ThemeToggler />
+        </div>
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between w-full">
           <div className="flex items-center gap-3">
+            {/* Spacer to account for toggler */}
+            <div className="w-10"></div>
             {/* Sizing matched to ~28px for header standard */}
             <Logo className="w-7 h-7" />
             {/* Text is Blue (Primary-500) as requested */}
             <span className="text-primary-500 font-bold tracking-tight text-lg">{APP_NAME}</span>
           </div>
-          
+        
           <div className="flex items-center gap-4">
             {userEmail && (
               <>
@@ -39,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({ onLogout, userEmail }) => {
             )}
           </div>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 };

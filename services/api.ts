@@ -1,5 +1,5 @@
 
-import { FileMetadata, User, Application, AdminStats, AdminData, AnalyticsData, SystemConfig, Role, EmbedMetadata } from '../types';
+import { FileMetadata, User, Application, AdminStats, AdminData, AnalyticsData, SystemConfig, Role, EmbedMetadata, UserTableData } from '../types';
 
 const API_BASE = '/api';
 
@@ -21,7 +21,8 @@ export const api = {
   },
 
   async applyForAccess(data: { email: string, description: string, contactMethod: string, username: string }): Promise<void> {
-      const res = await fetch(`${API_BASE}/auth/apply`, {
+    console.log(data);
+    const res = await fetch(`${API_BASE}/auth/apply`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
@@ -140,6 +141,15 @@ export const api = {
 
   // --- Admin Methods ---
 
+  async fetchUsersData(apiKey: string): Promise<{ users: UserTableData[] } | null> {
+      const res = await fetch(`${API_BASE}/admin/users`, {
+          method: 'GET',
+          headers: { 'Authorization': `Bearer ${apiKey}` }
+      });
+      if (!res.ok) return null;
+      return await res.json();
+  },
+
   async fetchAdminData(apiKey: string): Promise<AdminData | null> {
       const res = await fetch(`${API_BASE}/admin/data`, {
           method: 'GET',
@@ -150,19 +160,27 @@ export const api = {
   },
 
   async approveApplication(applicationId: string, apiKey: string): Promise<void> {
-      await fetch(`${API_BASE}/admin/approve`, {
+      const res = await fetch(`${API_BASE}/admin/approve`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
           body: JSON.stringify({ applicationId })
       });
+      if (!res.ok) {
+          const error = await res.json().catch(() => ({ error: 'Failed to approve application' }));
+          throw new Error(error.error || 'Failed to approve application');
+      }
   },
 
   async rejectApplication(applicationId: string, apiKey: string): Promise<void> {
-      await fetch(`${API_BASE}/admin/reject`, {
+      const res = await fetch(`${API_BASE}/admin/reject`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
           body: JSON.stringify({ applicationId })
       });
+      if (!res.ok) {
+          const error = await res.json().catch(() => ({ error: 'Failed to reject application' }));
+          throw new Error(error.error || 'Failed to reject application');
+      }
   },
 
   async manualInvite(email: string, role: Role, apiKey: string): Promise<void> {

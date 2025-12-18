@@ -42,6 +42,9 @@ const UserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   apiKey: { type: String, required: true, unique: true },
   role: { type: String, enum: ['user', 'staff', 'superadmin'], default: 'user' },
+  username: { type: String },
+  contactMethod: { type: String },
+  description: { type: String },
   createdAt: { type: Date, default: Date.now }
 });
 
@@ -323,6 +326,7 @@ nextApp.prepare().then(async () => {
 
   // 1.5 Auth: Apply
   app.post('/api/auth/apply', async (req, res) => {
+    console.log('Apply', req.body);
     try {
       const { email, description, contactMethod, username } = req.body;
       const existingApp = await Application.findOne({ email, status: 'pending' });
@@ -385,6 +389,67 @@ nextApp.prepare().then(async () => {
   // --- ADMIN ROUTES ---
 
   // Get Admin Dashboard Data
+  app.get('/api/admin/users', requireAdmin, async (req, res) => {
+    try {
+        const [users, applications] = await Promise.all([
+            User.find({}).select('email createdAt role username contactMethod description').sort({ createdAt: -1 }),
+            Application.find({}).sort({ createdAt: -1 })
+        ]);
+        
+        // Combine users and applications data
+        const usersData = users.map(user => ({
+            email: user.email,
+            contactMethod: user.contactMethod || '-',
+            username: user.username || '-',
+            state: user.role === 'superadmin' ? 'superadmin' : user.role === 'staff' ? 'staff' : 'active',
+            description: user.description || '-',
+            joinDate: user.createdAt ? user.createdAt.toISOString() : new Date().toISOString()
+        }));
+        
+        const applicationsData = applications.map(app => ({
+            email: app.email,
+            contactMethod: app.contactMethod || '-',
+            username: app.username || '-',
+            state: app.status || 'pending',
+            description: app.description || '-',
+            joinDate: app.createdAt ? app.createdAt.toISOString() : new Date().toISOString(),
+            applicationId: app._id.toString()
+        }));
+        
+        // Merge and deduplicate by email (prioritize user data over application)
+        const combined = [...usersData];
+        applicationsData.forEach(app => {
+            const existing = combined.findIndex(u => u.email === app.email);
+            if (existing === -1) {
+                combined.push(app);
+            } else {
+                // Merge application data into existing user entry
+                if (app.contactMethod !== '-') {
+                    combined[existing].contactMethod = app.contactMethod;
+                }
+                if (app.username !== '-') {
+                    combined[existing].username = app.username;
+                }
+                if (app.description !== '-') {
+                    combined[existing].description = app.description;
+                }
+                if (app.state === 'pending' || app.state === 'rejected') {
+                    combined[existing].state = app.state;
+                }
+                // Include applicationId if it exists
+                if (app.applicationId) {
+                    combined[existing].applicationId = app.applicationId;
+                }
+            }
+        });
+        
+        res.json({ users: combined });
+    } catch (err) {
+        console.error('Users data failed:', err);
+        res.status(500).json({ error: 'Failed to fetch users data' });
+    }
+  });
+
   app.get('/api/admin/data', requireAdmin, async (req, res) => {
     try {
         const [users, files, applications, whitelist, logs] = await Promise.all([
@@ -427,17 +492,37 @@ nextApp.prepare().then(async () => {
           // Add to whitelist
           await Whitelist.findOneAndUpdate({ email: emailLower }, { email: emailLower }, { upsert: true });
 
-          // Create User if not exists
+          // Create or update User with application data
           const existingUser = await User.findOne({ email: emailLower });
           if (!existingUser) {
-              await User.create({ email: emailLower, apiKey: generateApiKey(), role: 'user' });
+              await User.create({ 
+                  email: emailLower, 
+                  apiKey: generateApiKey(), 
+                  role: 'user',
+                  username: application.username,
+                  contactMethod: application.contactMethod,
+                  description: application.description
+              });
+          } else {
+              // Update existing user with application data if not already set
+              if (application.username && !existingUser.username) {
+                  existingUser.username = application.username;
+              }
+              if (application.contactMethod && !existingUser.contactMethod) {
+                  existingUser.contactMethod = application.contactMethod;
+              }
+              if (application.description && !existingUser.description) {
+                  existingUser.description = application.description;
+              }
+              await existingUser.save();
           }
 
-          application.status = 'approved';
-          await application.save();
+          // Delete the application from applications collection
+          await Application.findByIdAndDelete(applicationId);
 
           res.json({ success: true });
       } catch (err) {
+          console.error('Approval failed:', err);
           res.status(500).json({ error: 'Approval failed' });
       }
   });
@@ -819,25 +904,6 @@ nextApp.prepare().then(async () => {
       // Init High-Performance Stat Flusher (Runs every 10 seconds)
       setInterval(flushStatsToDB, 10000);
 
-      // Ensure Admin is whitelisted automatically
-      if (ADMIN_EMAIL) {
-        const adminEmail = ADMIN_EMAIL.toLowerCase();
-        await Whitelist.findOneAndUpdate(
-            { email: adminEmail },
-            { email: adminEmail },
-            { upsert: true }
-        );
-        // Ensure User Doc exists
-        const adminUser = await User.findOne({ email: adminEmail });
-        if (!adminUser) {
-             const key = generateApiKey();
-             await User.create({ email: adminEmail, apiKey: key, role: 'superadmin' });
-        } else if (adminUser.role !== 'superadmin') {
-             adminUser.role = 'superadmin';
-             await adminUser.save();
-        }
-        console.log(`🔒 Super Admin Configured: ${adminEmail}`);
-      }
       app.listen(PORT, () => console.log(`Voltzy Server running on port ${PORT}`));
     })
     .catch(err => {

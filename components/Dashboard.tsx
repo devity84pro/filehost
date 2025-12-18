@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { FileMetadata, UploadProgress, User, AdminData, AnalyticsData, SystemConfig, Role, EmbedMetadata } from '../types';
+import { FileMetadata, UploadProgress, User, AdminData, AnalyticsData, SystemConfig, Role, EmbedMetadata, UserTableData } from '../types';
 import { MAX_FILE_SIZE_BYTES } from '../constants';
 import { formatBytes, formatDate } from '../services/utils';
 import { Button } from './Button';
@@ -8,6 +8,7 @@ import { api } from '../services/api';
 import { Menu, Transition } from '@headlessui/react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import dynamic from 'next/dynamic';
+import { ThemeToggler } from './ThemeToggler';
 import { 
     EllipsisVerticalIcon, 
     ArrowDownTrayIcon,
@@ -42,7 +43,7 @@ interface DashboardProps {
   onUserUpdate: (user: User) => void;
 }
 
-type Tab = 'files' | 'analytics' | 'settings' | 'docs' | 'admin';
+type Tab = 'users' | 'files' | 'analytics' | 'settings' | 'docs' | 'admin';
 
 const FileIcon = ({ file }: { file: FileMetadata }) => {
   const { mimeType, name, id } = file;
@@ -196,10 +197,12 @@ const DropZone = ({
 };
 
 export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
-  const [activeTab, setActiveTab] = useState<Tab>('files');
+  const [activeTab, setActiveTab] = useState<Tab>((user.role === 'staff' || user.role === 'superadmin') ? 'users' : 'files');
   const [files, setFiles] = useState<FileMetadata[]>([]);
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [adminData, setAdminData] = useState<AdminData | null>(null);
+  const [usersData, setUsersData] = useState<{ users: UserTableData[] } | null>(null);
+  const [processingApplication, setProcessingApplication] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<UploadProgress | null>(null);
   const [showPullInput, setShowPullInput] = useState(false);
@@ -227,6 +230,38 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
   // Copy Feedback State
   const [justCopied, setJustCopied] = useState<string | null>(null);
   
+  const handleApproveApplication = async (applicationId: string) => {
+    if (!applicationId) return;
+    setProcessingApplication(applicationId);
+    try {
+      await api.approveApplication(applicationId, user.apiKey);
+      setNotification({ message: 'Application approved successfully', type: 'success' });
+      // Refresh users data
+      const data = await api.fetchUsersData(user.apiKey);
+      setUsersData(data);
+    } catch (error) {
+      setNotification({ message: 'Failed to approve application', type: 'error' });
+    } finally {
+      setProcessingApplication(null);
+    }
+  };
+
+  const handleRejectApplication = async (applicationId: string) => {
+    if (!applicationId) return;
+    setProcessingApplication(applicationId);
+    try {
+      await api.rejectApplication(applicationId, user.apiKey);
+      setNotification({ message: 'Application rejected', type: 'success' });
+      // Refresh users data
+      const data = await api.fetchUsersData(user.apiKey);
+      setUsersData(data);
+    } catch (error) {
+      setNotification({ message: 'Failed to reject application', type: 'error' });
+    } finally {
+      setProcessingApplication(null);
+    }
+  };
+
   useEffect(() => {
     const fetchData = async () => {
         try {
@@ -237,6 +272,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
             const fetchedFiles = await api.listFiles(user.apiKey);
             setFiles(fetchedFiles);
             
+            if (activeTab === 'users' && (user.role === 'staff' || user.role === 'superadmin')) {
+                const data = await api.fetchUsersData(user.apiKey);
+                setUsersData(data);
+            }
+
             if (activeTab === 'analytics') {
                 const fetchedAnalytics = await api.fetchAnalytics(user.apiKey);
                 setAnalytics(fetchedAnalytics);
@@ -473,7 +513,6 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
 
   return (
     <div className="flex flex-col md:flex-row min-h-[calc(100vh-64px)] bg-white dark:bg-black relative">
-      
       {/* --- DRAG OVERLAY --- */}
       <AnimatePresence>
         {isDragging && (
@@ -502,6 +541,24 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
             <Logo className="w-8 h-8 opacity-80" />
          </div>
          <nav className="flex-1 px-4 space-y-1 flex md:flex-col overflow-x-auto md:overflow-visible">
+            {(user.role === 'staff' || user.role === 'superadmin') && (
+                <button 
+                    onClick={() => setActiveTab('users')}
+                    className={`relative flex items-center gap-3 px-3 py-2 text-sm font-bold tracking-tight rounded-md transition-colors w-full text-left ${activeTab === 'users' ? 'text-primary-500' : 'text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`}
+                >
+                    {activeTab === 'users' && (
+                        <motion.div 
+                            layoutId="sidebar-active"
+                            className="absolute inset-0 bg-primary-900/10 border border-primary-900/30 rounded-md"
+                            transition={{ type: "spring", bounce: 0.1, duration: 0.4 }}
+                        />
+                    )}
+                    <span className="relative z-10 flex items-center gap-3">
+                        <UserGroupIcon className="w-4 h-4" />
+                        Users
+                    </span>
+                </button>
+            )}
             {['files', 'analytics', 'settings', 'docs'].map((tab) => (
                 <button 
                     key={tab}
@@ -565,6 +622,84 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
         </AnimatePresence>
 
         <AnimatePresence mode="wait">
+            {activeTab === 'users' && (user.role === 'staff' || user.role === 'superadmin') && usersData && (
+                <motion.div
+                    variants={tabContentVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="h-full"
+                >
+                    <div className="p-6">
+                        <h2 className="text-xl font-bold text-neutral-900 dark:text-white mb-6">Users & Applications</h2>
+                        <div className="overflow-x-auto">
+                            <table className="w-full border-collapse">
+                                <thead>
+                                    <tr className="border-b border-neutral-300 dark:border-neutral-800">
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">Email</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">Contact Method</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">Username</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">State</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">Description</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">Join Date</th>
+                                        <th className="text-left py-3 px-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {usersData.users.map((userData, index) => (
+                                        <tr 
+                                            key={`${userData.email}-${index}`}
+                                            className="border-b border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition-colors"
+                                        >
+                                            <td className="py-3 px-4 text-sm text-neutral-900 dark:text-white font-mono">{userData.email}</td>
+                                            <td className="py-3 px-4 text-sm text-neutral-600 dark:text-neutral-400">{userData.contactMethod || '-'}</td>
+                                            <td className="py-3 px-4 text-sm text-neutral-600 dark:text-neutral-400">{userData.username || '-'}</td>
+                                            <td className="py-3 px-4 text-sm">
+                                                <span className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${
+                                                    userData.state === 'active' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
+                                                    userData.state === 'approved' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400' :
+                                                    userData.state === 'pending' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
+                                                    'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'
+                                                }`}>
+                                                    {userData.state.charAt(0).toUpperCase() + userData.state.slice(1)}
+                                                </span>
+                                            </td>
+                                            <td className="py-3 px-4 text-sm text-neutral-600 dark:text-neutral-400 max-w-xs truncate" title={userData.description || ''}>
+                                                {userData.description || '-'}
+                                            </td>
+                                            <td className="py-3 px-4 text-sm text-neutral-600 dark:text-neutral-400">
+                                                {userData.joinDate ? formatDate(new Date(userData.joinDate).toISOString()) : '-'}
+                                            </td>
+                                            <td className="py-3 px-4 text-sm">
+                                                {userData.state === 'pending' && userData.applicationId && (
+                                                    <div className="flex items-center gap-2">
+                                                        <button
+                                                            onClick={() => handleApproveApplication(userData.applicationId!)}
+                                                            disabled={processingApplication === userData.applicationId}
+                                                            className="px-3 py-1.5 text-xs font-medium text-white bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+                                                        >
+                                                            <CheckIcon className="w-3 h-3" />
+                                                            {processingApplication === userData.applicationId ? 'Processing...' : 'Approve'}
+                                                        </button>
+                                                        <button
+                                                            onClick={() => handleRejectApplication(userData.applicationId!)}
+                                                            disabled={processingApplication === userData.applicationId}
+                                                            className="px-3 py-1.5 text-xs font-medium text-white bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+                                                        >
+                                                            <XMarkIcon className="w-3 h-3" />
+                                                            {processingApplication === userData.applicationId ? 'Processing...' : 'Reject'}
+                                                        </button>
+                                                    </div>
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </motion.div>
+            )}
             {activeTab === 'files' && (
                 <motion.div 
                     key="files"
