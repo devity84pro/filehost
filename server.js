@@ -272,7 +272,6 @@ nextApp.prepare().then(async () => {
   // --- Helpers ---
   const generateId = () => crypto.randomBytes(3).toString('hex');
   const generateApiKey = () => 'vz_' + crypto.randomBytes(24).toString('hex');
-  
   // Dynamic Config Helper
   const getConfig = async () => {
       let config = await SystemConfig.findOne({ singleton: true });
@@ -697,8 +696,8 @@ nextApp.prepare().then(async () => {
         id: f.shortId,
         name: f.originalName,
         size: f.size,
-        downloads: f.downloads,
-        uploadedAt: f.uploadedAt,
+        downloads: f.dowloads,
+        uploadedAt: f.uplnoadedAt,
         expiresAt: f.expiresAt,
         mimeType: f.mimeType,
         url: `https://${req.get('host')}/d/${f.shortId}`,

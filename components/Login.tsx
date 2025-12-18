@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../services/api';
 import { APP_NAME } from '../constants';
 import { Logo } from './Logo';
@@ -21,8 +21,27 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
   // Apply Form States
   const [applyEmail, setApplyEmail] = useState('');
   const [description, setDescription] = useState('');
-  const [contactMethod, setContactMethod] = useState('Telegram');
+  const [contactMethod, setContactMethod] = useState('');
   const [username, setUsername] = useState('');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isDropdownOpen]);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,7 +83,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-[380px]">
+      <div className="w-full max-w-[435px]">
         
         <AnimatePresence mode="wait">
         {view === 'LOGIN' ? (
@@ -130,7 +149,8 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
              transition={{ duration: 0.3 }}
           >
             <div className="mb-8 text-center">
-                <h1 className="text-xl font-bold text-white mb-2">Request Access</h1>
+                <h1 className="text-xl sm:text-2xl font-semibold text-foreground leading-tight font-sans antialiased">Backstage Access</h1>
+                <p className="text-sm text-neutral-400">Apply for backstage access</p>
             </div>
 
             {successMsg ? (
@@ -151,28 +171,59 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                         required
                         value={applyEmail}
                         onChange={(e) => setApplyEmail(e.target.value)}
-                        className="w-full bg-black border border-neutral-800 rounded-md px-3 py-2 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 text-sm font-mono transition-colors"
-                        placeholder="Email"
+                        className="w-full h-[42px] rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-white/20"
+                        placeholder="example@voltzy.gg"
                     />
 
                     <textarea
                         required
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
-                        className="w-full bg-black border border-neutral-800 rounded-md px-3 py-2 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 text-sm font-mono min-h-[80px] resize-none transition-colors"
-                        placeholder="Use Case"
+                        className="w-full h-[82px] rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-white/20 resize-none"
+                        placeholder="Description of traffic source and website URL(s), may not be approved if the info isn't provided."
                     />
 
                     <div className="grid grid-cols-[120px_1fr] gap-3">
-                        <div className="relative">
-                            <select
-                                value={contactMethod}
-                                onChange={(e) => setContactMethod(e.target.value)}
-                                className="w-full bg-black border border-neutral-800 rounded-md px-3 py-2 text-white focus:outline-none focus:border-neutral-500 text-sm font-mono transition-colors"
+                        <div className="relative" ref={dropdownRef}>
+                            <button
+                                type="button"
+                                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                                className="w-full h-[42px] flex items-center justify-between rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] transition-colors duration-150 hover:border-white/20"
                             >
-                                <option value="Telegram">Telegram</option>
-                                <option value="Discord">Discord</option>
-                            </select>
+                                {contactMethod || 'Contact'}
+                                <svg
+                                    className={`h-4 w-4 text-white/50 transition-transform duration-150 ${isDropdownOpen ? 'rotate-180' : ''}`}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            {isDropdownOpen && (
+                                <div className="absolute top-full left-0 right-0 mt-1 rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 overflow-hidden z-10">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setContactMethod('Telegram');
+                                            setIsDropdownOpen(false);
+                                        }}
+                                        className="w-full text-left text-[14px] font-medium text-[#ededed] hover:bg-white/15 active:bg-white/20 transition-colors duration-150 rounded-lg px-4 py-2"
+                                    >
+                                        Telegram
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setContactMethod('Discord');
+                                            setIsDropdownOpen(false);
+                                        }}
+                                        className="w-full text-left text-[14px] font-medium text-[#ededed] hover:bg-white/15 active:bg-white/20 transition-colors duration-150 rounded-lg px-4 py-2"
+                                    >
+                                        Discord
+                                    </button>
+                                </div>
+                            )}
                         </div>
                         
                         <input
@@ -180,22 +231,27 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                             required
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className="w-full bg-black border border-neutral-800 rounded-md px-3 py-2 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 text-sm font-mono transition-colors"
+                            className="w-full h-[42px] rounded-xl bg-gradient-to-b from-[#1a1a1a] to-[#141414] border border-white/10 px-4 py-3 text-[14px] font-medium text-[#ededed] placeholder:text-white/45 tracking-[-0.01em] transition-colors duration-150 focus:outline-none focus:border-white/20"
                             placeholder="@username"
                         />
                     </div>
 
-                    <Button 
-                        type="submit" 
-                        fullWidth
+                    <button
+                        type="submit"
                         disabled={isLoading}
-                        className="mt-2"
+                        className="w-full h-[40px] bg-neutral-200 dark:bg-neutral-200 hover:bg-neutral-300 dark:hover:bg-neutral-300 text-black dark:text-black font-medium text-sm rounded-xl px-4 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                        {isLoading ? 'Sending...' : 'Submit'}
-                    </Button>
+                        {isLoading ? 'Sending...' : 'Submit Application'}
+                    </button>
 
-                    <div className="text-center pt-4">
-                        <button type="button" onClick={() => setView('LOGIN')} className="text-neutral-500 hover:text-white transition-colors text-xs hover:underline">Cancel</button>
+                    <div className="text-center pt-2">
+                        <button 
+                            type="button" 
+                            onClick={() => setView('LOGIN')} 
+                            className="text-neutral-500 dark:text-neutral-500 hover:text-white dark:hover:text-white transition-colors text-xs"
+                        >
+                            Already have an account? <span className="underline">Login</span>
+                        </button>
                     </div>
                 </form>
             )}
