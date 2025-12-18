@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"components\\\\Dashboard.tsx -> ./AnalyticsChart\":{\"id\":\"components\\\\Dashboard.tsx -> ./AnalyticsChart\",\"files\":[\"static/chunks/_app-pages-browser_components_AnalyticsChart_tsx.js\"]}}"
