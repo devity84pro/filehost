@@ -11,8 +11,16 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Matches app/layout.tsx variable name
-        sans: ['var(--font-main)', 'sans-serif'],
+        // SF Pro (system font) with Inter as fallback
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Display"',
+          '"SF Pro Text"',
+          'var(--font-inter)',
+          'system-ui',
+          'sans-serif'
+        ],
         mono: ['var(--font-mono)', 'monospace'],
       },
       colors: {
