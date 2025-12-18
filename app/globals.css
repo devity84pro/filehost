@@ -4,15 +4,15 @@
 
 :root {
   --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 0, 0, 0;
-  --background-end-rgb: 0, 0, 0;
+  --background-start-rgb: 10, 10, 10;
+  --background-end-rgb: 10, 10, 10;
 }
 
 /* Dark theme (default) */
 [data-theme="dark"] {
   --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 0, 0, 0;
-  --background-end-rgb: 0, 0, 0;
+  --background-start-rgb: 10, 10, 10;
+  --background-end-rgb: 10, 10, 10;
 }
 
 /* Light theme */
@@ -25,7 +25,13 @@
 body {
   color: rgb(var(--foreground-rgb));
   background-color: rgb(var(--background-start-rgb));
-  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Disable default View Transition fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+  opacity: 1 !important;
 }
 
 /* Custom scrollbar - Theme aware */
@@ -64,5 +70,5 @@ input:-webkit-autofill:active{
 [data-theme="light"] input:-webkit-autofill:focus, 
 [data-theme="light"] input:-webkit-autofill:active{
     -webkit-box-shadow: 0 0 0 30px #f5f5f5 inset !important;
-    -webkit-text-fill-color: #000000 !important;
+    -webkit-text-fill-color: rgb(10, 10, 10) !important;
 }

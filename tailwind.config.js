@@ -57,6 +57,9 @@ module.exports = {
           900: '#111111', // Card Backgrounds
           950: '#0a0a0a',
         },
+        
+        // Custom black - rgb(10, 10, 10) instead of pure black
+        black: 'rgb(10, 10, 10)',
       }
     },
   },

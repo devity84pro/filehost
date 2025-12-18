@@ -164,20 +164,18 @@ const DropZone = ({
                 {/* ACTION BUTTONS: Matches Rootz Layout */}
                 {!active && (
                     <div className="flex flex-row gap-4 mb-12">
-                        <Button 
-                            variant="secondary" 
+                        <button 
                             onClick={onRemoteClick} 
-                            className="px-6 py-3 !rounded-2xl border-neutral-300 dark:border-neutral-800 bg-neutral-200 dark:bg-neutral-900 text-neutral-900 dark:text-white hover:bg-neutral-300 dark:hover:bg-neutral-800 font-medium text-sm min-w-[140px]"
+                            className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-3 transition-all duration-300 disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus:outline-none focus:ring-0 bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-black dark:text-white font-medium text-sm focus:shadow-none active:scale-95 rounded-xl py-2.5 min-w-[140px]"
                         >
                             Remote Upload
-                        </Button>
-                        <Button 
-                            variant="primary" 
+                        </button>
+                        <button 
                             onClick={onFileClick} 
-                            className="px-6 py-3 !rounded-2xl bg-neutral-300 text-black border-neutral-300 hover:bg-neutral-400 hover:border-neutral-400 font-medium text-sm min-w-[140px]"
+                            className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-3 transition-all duration-300 disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus:outline-none focus:ring-0 bg-neutral-800 dark:bg-neutral-200 hover:bg-neutral-900 dark:hover:bg-neutral-300 text-white dark:text-black font-medium text-sm focus:shadow-none active:scale-95 rounded-xl py-2.5 min-w-[140px]"
                         >
                             Upload File
-                        </Button>
+                        </button>
                     </div>
                 )}
 
