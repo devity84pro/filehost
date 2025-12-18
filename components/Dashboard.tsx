@@ -1028,35 +1028,44 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                     exit="exit"
                     className="max-w-4xl mx-auto"
                 >
-                    <div className="mb-8 border-b border-neutral-800 pb-4">
+                    <div className="mb-8 border-b border-neutral-300 dark:border-neutral-800 pb-4">
                         <h1 className="text-xl font-bold text-neutral-900 dark:text-white tracking-tight">Settings</h1>
                     </div>
 
-                    <div className="bg-black border border-neutral-800 rounded-md mb-8">
-                        <div className="p-4 border-b border-neutral-800 flex justify-between items-center bg-neutral-950/50">
+                    <div className="bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 rounded-lg mb-8">
+                        <div className="p-4 border-b border-neutral-300 dark:border-neutral-800 flex justify-between items-center bg-neutral-50 dark:bg-neutral-950/50">
                             <div>
-                                <h2 className="text-sm font-bold text-white">API Access</h2>
+                                <h2 className="text-sm font-bold text-neutral-900 dark:text-white">API Access</h2>
                             </div>
                             <Button variant="secondary" onClick={handleRotateKey} disabled={isRotating}>
-                                {isRotating ? '...' : 'Rotate Key'}
+                                {isRotating ? 'Rotating...' : 'Rotate Key'}
                             </Button>
                         </div>
 
                         <div className="p-4">
-                            <div className="bg-neutral-950 border border-neutral-800 p-3 flex items-center justify-between font-mono text-sm transition-colors hover:border-neutral-700">
-                                 <span className="text-neutral-300">
-                                    {keyHidden ? 'vz_••••••••••••••••••••••••' : user.apiKey}
+                            <div className="bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 p-3 flex items-center justify-between font-mono text-sm transition-colors hover:border-neutral-400 dark:hover:border-neutral-700 rounded-md">
+                                 <span className="text-neutral-700 dark:text-neutral-300 break-all mr-4">
+                                    {keyHidden ? 'vz_••••••••••••••••••••••••••••••••••••••••••••••••' : user.apiKey}
                                  </span>
-                                 <div className="flex gap-4 text-xs">
-                                     <button onClick={() => setKeyHidden(!keyHidden)} className="text-neutral-500 hover:text-white transition-colors">
+                                 <div className="flex gap-4 text-xs shrink-0">
+                                     <button 
+                                        onClick={() => setKeyHidden(!keyHidden)} 
+                                        className="text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors font-medium"
+                                    >
                                         {keyHidden ? 'SHOW' : 'HIDE'}
                                      </button>
-                                     <button onClick={() => copyToClipboard(user.apiKey)} className="text-neutral-500 hover:text-white transition-colors">
+                                     <button 
+                                        onClick={() => {
+                                            copyToClipboard(user.apiKey);
+                                            showNotification('API key copied to clipboard', 'success');
+                                        }} 
+                                        className="text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors font-medium"
+                                    >
                                         COPY
                                      </button>
                                  </div>
                             </div>
-                            <p className="mt-2 text-xs text-neutral-500">
+                            <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-500">
                                 Keep this key secret. It grants full control over your account.
                             </p>
                         </div>

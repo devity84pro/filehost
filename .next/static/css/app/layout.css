@@ -787,6 +787,9 @@ video {
 .mt-auto {
   margin-top: auto;
 }
+.mr-4 {
+  margin-right: 1rem;
+}
 .block {
   display: block;
 }
@@ -2589,6 +2592,10 @@ input:-webkit-autofill:active{
   background-color: rgb(23 37 84 / 0.2);
 }
 
+.dark\:bg-neutral-950\/50:where([data-theme="dark"], [data-theme="dark"] *) {
+  background-color: rgb(10 10 10 / 0.5);
+}
+
 .dark\:bg-gradient-to-b:where([data-theme="dark"], [data-theme="dark"] *) {
   background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
 }
@@ -2731,6 +2738,11 @@ input:-webkit-autofill:active{
 
 .dark\:hover\:border-white\/20:hover:where([data-theme="dark"], [data-theme="dark"] *) {
   border-color: rgb(255 255 255 / 0.2);
+}
+
+.dark\:hover\:border-neutral-700:hover:where([data-theme="dark"], [data-theme="dark"] *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(64 64 64 / var(--tw-border-opacity, 1));
 }
 
 .dark\:hover\:bg-green-600:hover:where([data-theme="dark"], [data-theme="dark"] *) {
