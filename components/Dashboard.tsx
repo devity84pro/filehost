@@ -1125,53 +1125,53 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                     exit="exit"
                     className="max-w-6xl mx-auto"
                 >
-                    <div className="mb-8 border-b border-neutral-800 pb-4">
-                        <h1 className="text-xl font-bold text-amber-500 tracking-tight">System Administration</h1>
+                    <div className="mb-8 border-b border-neutral-300 dark:border-neutral-800 pb-4">
+                        <h1 className="text-xl font-bold text-amber-600 dark:text-amber-500 tracking-tight">System Administration</h1>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                        <div className="border border-neutral-800 p-4">
-                            <h3 className="text-neutral-500 text-xs font-mono uppercase">Total Bandwidth</h3>
-                            <p className="text-xl font-mono text-white">{formatBytes(adminData.stats.totalBandwidth)}</p>
+                        <div className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-black p-4 rounded-lg">
+                            <h3 className="text-neutral-600 dark:text-neutral-500 text-xs font-mono uppercase">Total Bandwidth</h3>
+                            <p className="text-xl font-mono text-neutral-900 dark:text-white">{formatBytes(adminData.stats.totalBandwidth)}</p>
                         </div>
-                        <div className="border border-neutral-800 p-4">
-                            <h3 className="text-neutral-500 text-xs font-mono uppercase">Total Storage</h3>
-                            <p className="text-xl font-mono text-white">{formatBytes(adminData.stats.totalStorage)}</p>
+                        <div className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-black p-4 rounded-lg">
+                            <h3 className="text-neutral-600 dark:text-neutral-500 text-xs font-mono uppercase">Total Storage</h3>
+                            <p className="text-xl font-mono text-neutral-900 dark:text-white">{formatBytes(adminData.stats.totalStorage)}</p>
                         </div>
-                        <div className="border border-neutral-800 p-4">
-                            <h3 className="text-neutral-500 text-xs font-mono uppercase">Total Files</h3>
-                            <p className="text-xl font-mono text-white">{adminData.stats.totalFiles}</p>
+                        <div className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-black p-4 rounded-lg">
+                            <h3 className="text-neutral-600 dark:text-neutral-500 text-xs font-mono uppercase">Total Files</h3>
+                            <p className="text-xl font-mono text-neutral-900 dark:text-white">{adminData.stats.totalFiles}</p>
                         </div>
-                        <div className="border border-neutral-800 p-4">
-                            <h3 className="text-neutral-500 text-xs font-mono uppercase">Total Users</h3>
-                            <p className="text-xl font-mono text-white">{adminData.stats.totalUsers}</p>
+                        <div className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-black p-4 rounded-lg">
+                            <h3 className="text-neutral-600 dark:text-neutral-500 text-xs font-mono uppercase">Total Users</h3>
+                            <p className="text-xl font-mono text-neutral-900 dark:text-white">{adminData.stats.totalUsers}</p>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div className="space-y-8">
                             {user.role === 'superadmin' && (
-                                <div className="border border-amber-900/30 bg-amber-950/10 p-6 rounded-md">
+                                <div className="border border-amber-300/30 dark:border-amber-900/30 bg-amber-50/50 dark:bg-amber-950/10 p-6 rounded-lg">
                                     <div className="flex items-center gap-2 mb-4">
-                                        <ServerStackIcon className="w-5 h-5 text-amber-500" />
-                                        <h2 className="text-sm font-bold text-white">Global Configuration</h2>
+                                        <ServerStackIcon className="w-5 h-5 text-amber-600 dark:text-amber-500" />
+                                        <h2 className="text-sm font-bold text-neutral-900 dark:text-white">Global Configuration</h2>
                                     </div>
                                     <form onSubmit={handleConfigSave} className="space-y-4">
                                         <div>
-                                            <label className="block text-neutral-400 text-xs font-mono mb-1">Max File Size Limit (GB)</label>
-                                            <input type="number" required min="1" value={systemConfig.maxFileSizeGB} onChange={(e) => setSystemConfig({ ...systemConfig, maxFileSizeGB: parseInt(e.target.value) || 0 })} className="w-full bg-black border border-neutral-800 px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm font-mono" />
+                                            <label className="block text-neutral-600 dark:text-neutral-400 text-xs font-mono mb-1">Max File Size Limit (GB)</label>
+                                            <input type="number" required min="1" value={systemConfig.maxFileSizeGB} onChange={(e) => setSystemConfig({ ...systemConfig, maxFileSizeGB: parseInt(e.target.value) || 0 })} className="w-full bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 px-3 py-2 text-neutral-900 dark:text-white focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 rounded-md text-sm font-mono transition-colors" />
                                         </div>
                                         <div>
-                                            <label className="block text-amber-500 text-xs font-mono mb-1 font-bold">Max Total Storage Cap (GB)</label>
-                                            <input type="number" required min="1" value={systemConfig.maxTotalStorageGB || 20} onChange={(e) => setSystemConfig({ ...systemConfig, maxTotalStorageGB: parseInt(e.target.value) || 0 })} className="w-full bg-black border border-amber-900/50 px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm font-mono" />
-                                            <p className="text-[10px] text-amber-500/80 mt-1">If total storage exceeds this, all uploads will be blocked.</p>
+                                            <label className="block text-amber-600 dark:text-amber-500 text-xs font-mono mb-1 font-bold">Max Total Storage Cap (GB)</label>
+                                            <input type="number" required min="1" value={systemConfig.maxTotalStorageGB || 20} onChange={(e) => setSystemConfig({ ...systemConfig, maxTotalStorageGB: parseInt(e.target.value) || 0 })} className="w-full bg-white dark:bg-black border border-amber-300/50 dark:border-amber-900/50 px-3 py-2 text-neutral-900 dark:text-white focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 rounded-md text-sm font-mono transition-colors" />
+                                            <p className="text-[10px] text-amber-600/80 dark:text-amber-500/80 mt-1">If total storage exceeds this, all uploads will be blocked.</p>
                                         </div>
                                         <div>
-                                            <label className="block text-neutral-400 text-xs font-mono mb-1">Retention Period (Days)</label>
-                                            <input type="number" required min="1" value={systemConfig.retentionDays} onChange={(e) => setSystemConfig({ ...systemConfig, retentionDays: parseInt(e.target.value) || 0 })} className="w-full bg-black border border-neutral-800 px-3 py-2 text-white focus:outline-none focus:border-amber-500 text-sm font-mono" />
+                                            <label className="block text-neutral-600 dark:text-neutral-400 text-xs font-mono mb-1">Retention Period (Days)</label>
+                                            <input type="number" required min="1" value={systemConfig.retentionDays} onChange={(e) => setSystemConfig({ ...systemConfig, retentionDays: parseInt(e.target.value) || 0 })} className="w-full bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 px-3 py-2 text-neutral-900 dark:text-white focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 rounded-md text-sm font-mono transition-colors" />
                                         </div>
                                         <div className="pt-2">
-                                            <Button type="submit" disabled={configLoading} className="w-full bg-amber-700 hover:bg-amber-600 text-white border-transparent">
+                                            <Button type="submit" disabled={configLoading} className="w-full bg-amber-600 dark:bg-amber-700 hover:bg-amber-700 dark:hover:bg-amber-600 text-white border-transparent">
                                                 {configLoading ? 'Saving...' : 'Save Configuration'}
                                             </Button>
                                         </div>
@@ -1179,29 +1179,29 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                                 </div>
                             )}
 
-                             <div className="border border-neutral-800 h-fit">
-                                <div className="p-3 border-b border-neutral-800 bg-neutral-950 flex justify-between items-center">
+                             <div className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-black h-fit rounded-lg overflow-hidden">
+                                <div className="p-3 border-b border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 flex justify-between items-center">
                                     <div className="flex items-center gap-2">
-                                        <UserGroupIcon className="w-4 h-4 text-neutral-400" />
-                                        <h2 className="text-sm font-bold text-white">User Directory</h2>
+                                        <UserGroupIcon className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
+                                        <h2 className="text-sm font-bold text-neutral-900 dark:text-white">User Directory</h2>
                                     </div>
-                                    <span className="bg-neutral-800 text-xs px-2 py-0.5 text-neutral-400 font-mono">{adminData.users.length}</span>
+                                    <span className="bg-neutral-200 dark:bg-neutral-800 text-xs px-2 py-0.5 text-neutral-600 dark:text-neutral-400 font-mono rounded">{adminData.users.length}</span>
                                 </div>
-                                <div className="divide-y divide-neutral-800 max-h-[400px] overflow-y-auto">
+                                <div className="divide-y divide-neutral-200 dark:divide-neutral-800 max-h-[400px] overflow-y-auto">
                                     {adminData.users.map(u => (
-                                        <div key={u.email} className="p-3 hover:bg-neutral-900/50 flex justify-between items-center group">
+                                        <div key={u.email} className="p-3 hover:bg-neutral-50 dark:hover:bg-neutral-900/50 flex justify-between items-center group transition-colors">
                                             <div>
-                                                <p className="text-white text-sm font-mono">{u.email}</p>
+                                                <p className="text-neutral-900 dark:text-white text-sm font-mono">{u.email}</p>
                                                 <div className="flex items-center gap-2 mt-1">
-                                                     <span className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-sm border ${u.role === 'superadmin' ? 'border-amber-900/50 text-amber-500 bg-amber-950/20' : u.role === 'staff' ? 'border-primary-900/50 text-primary-400 bg-primary-950/20' : 'border-neutral-800 text-neutral-500'}`}>{u.role}</span>
-                                                     <span className="text-neutral-600 text-[10px]">{new Date(u.createdAt).toLocaleDateString()}</span>
+                                                     <span className={`text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-sm border ${u.role === 'superadmin' ? 'border-amber-300/50 dark:border-amber-900/50 text-amber-600 dark:text-amber-500 bg-amber-50/50 dark:bg-amber-950/20' : u.role === 'staff' ? 'border-primary-300/50 dark:border-primary-900/50 text-primary-600 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/20' : 'border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-500'}`}>{u.role}</span>
+                                                     <span className="text-neutral-500 dark:text-neutral-600 text-[10px]">{new Date(u.createdAt).toLocaleDateString()}</span>
                                                 </div>
                                             </div>
                                             {user.role === 'superadmin' && u.email !== user.email && (
                                                 <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                    {u.role === 'user' && <button onClick={() => handlePromote(u.email, 'staff')} className="text-primary-500 hover:text-white text-xs px-2 py-1 border border-primary-900/30 rounded bg-primary-950/20">Make Staff</button>}
-                                                    {u.role === 'staff' && <><button onClick={() => handlePromote(u.email, 'user')} className="text-neutral-500 hover:text-white text-xs px-2 py-1 border border-neutral-800 rounded">Demote</button><button onClick={() => handlePromote(u.email, 'superadmin')} className="text-amber-500 hover:text-white text-xs px-2 py-1 border border-amber-900/30 rounded bg-amber-950/20">Promote Max</button></>}
-                                                    {u.role === 'superadmin' && <button onClick={() => handlePromote(u.email, 'staff')} className="text-neutral-500 hover:text-white text-xs px-2 py-1 border border-neutral-800 rounded">Demote</button>}
+                                                    {u.role === 'user' && <button onClick={() => handlePromote(u.email, 'staff')} className="text-primary-600 dark:text-primary-500 hover:text-primary-700 dark:hover:text-white text-xs px-2 py-1 border border-primary-300/30 dark:border-primary-900/30 rounded bg-primary-50/50 dark:bg-primary-950/20 transition-colors">Make Staff</button>}
+                                                    {u.role === 'staff' && <><button onClick={() => handlePromote(u.email, 'user')} className="text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white text-xs px-2 py-1 border border-neutral-300 dark:border-neutral-800 rounded transition-colors">Demote</button><button onClick={() => handlePromote(u.email, 'superadmin')} className="text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-white text-xs px-2 py-1 border border-amber-300/30 dark:border-amber-900/30 rounded bg-amber-50/50 dark:bg-amber-950/20 transition-colors">Promote Max</button></>}
+                                                    {u.role === 'superadmin' && <button onClick={() => handlePromote(u.email, 'staff')} className="text-neutral-600 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white text-xs px-2 py-1 border border-neutral-300 dark:border-neutral-800 rounded transition-colors">Demote</button>}
                                                 </div>
                                             )}
                                         </div>
@@ -1210,44 +1210,44 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, onUserUpdate }) => {
                             </div>
                         </div>
                         <div className="space-y-8">
-                            <div className="border border-neutral-800 p-6">
-                                <h2 className="text-sm font-bold text-white mb-4">Add User / Staff</h2>
+                            <div className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-black p-6 rounded-lg">
+                                <h2 className="text-sm font-bold text-neutral-900 dark:text-white mb-4">Add User / Staff</h2>
                                 <form onSubmit={handleManualInvite} className="space-y-3">
-                                    <input type="email" required value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} placeholder="email@domain.com" className="bg-black border border-neutral-800 px-3 py-2 text-white w-full focus:outline-none focus:border-amber-500 text-sm font-mono transition-colors" />
+                                    <input type="email" required value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} placeholder="email@domain.com" className="bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 px-3 py-2 text-neutral-900 dark:text-white w-full focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 rounded-md text-sm font-mono transition-colors" />
                                     <div className="flex gap-2">
                                         {user.role === 'superadmin' && (
-                                            <select value={inviteRole} onChange={(e) => setInviteRole(e.target.value as Role)} className="bg-black border border-neutral-800 px-3 py-2 text-neutral-400 text-sm font-mono focus:outline-none">
+                                            <select value={inviteRole} onChange={(e) => setInviteRole(e.target.value as Role)} className="bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 px-3 py-2 text-neutral-600 dark:text-neutral-400 text-sm font-mono focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 rounded-md transition-colors">
                                                 <option value="user">User</option>
                                                 <option value="staff">Staff</option>
                                             </select>
                                         )}
-                                        <Button type="submit" className="w-full bg-amber-700 hover:bg-amber-600 text-white border-transparent">{inviteRole === 'staff' ? 'Appoint Staff' : 'Add User'}</Button>
+                                        <Button type="submit" className="w-full bg-amber-600 dark:bg-amber-700 hover:bg-amber-700 dark:hover:bg-amber-600 text-white border-transparent">{inviteRole === 'staff' ? 'Appoint Staff' : 'Add User'}</Button>
                                     </div>
-                                    <p className="text-[10px] text-neutral-600">Adding a user whitelists them and creates an account immediately.</p>
+                                    <p className="text-[10px] text-neutral-500 dark:text-neutral-600">Adding a user whitelists them and creates an account immediately.</p>
                                 </form>
                             </div>
-                            <div className="border border-neutral-800 h-fit">
-                                <div className="p-3 border-b border-neutral-800 bg-neutral-950 flex justify-between items-center">
-                                    <h2 className="text-sm font-bold text-white">Pending Applications</h2>
-                                    <span className="bg-neutral-800 text-xs px-2 py-0.5 text-neutral-400 font-mono">{adminData.applications.length}</span>
+                            <div className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-black h-fit rounded-lg overflow-hidden">
+                                <div className="p-3 border-b border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 flex justify-between items-center">
+                                    <h2 className="text-sm font-bold text-neutral-900 dark:text-white">Pending Applications</h2>
+                                    <span className="bg-neutral-200 dark:bg-neutral-800 text-xs px-2 py-0.5 text-neutral-600 dark:text-neutral-400 font-mono rounded">{adminData.applications.length}</span>
                                 </div>
-                                <div className="divide-y divide-neutral-800 max-h-[400px] overflow-y-auto">
+                                <div className="divide-y divide-neutral-200 dark:divide-neutral-800 max-h-[400px] overflow-y-auto">
                                     {adminData.applications.length === 0 ? (
-                                        <div className="p-8 text-center text-neutral-600 text-xs font-mono">NO PENDING APPLICATIONS</div>
+                                        <div className="p-8 text-center text-neutral-500 dark:text-neutral-600 text-xs font-mono">NO PENDING APPLICATIONS</div>
                                     ) : (
                                         adminData.applications.map(app => (
-                                            <div key={app._id} className="p-4 hover:bg-neutral-900/50">
+                                            <div key={app._id} className="p-4 hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition-colors">
                                                 <div className="flex justify-between items-start mb-2">
                                                     <div>
-                                                        <p className="text-white text-sm font-bold">{app.email}</p>
-                                                        <p className="text-neutral-500 text-xs font-mono">@{app.username} via {app.contactMethod}</p>
+                                                        <p className="text-neutral-900 dark:text-white text-sm font-bold">{app.email}</p>
+                                                        <p className="text-neutral-600 dark:text-neutral-500 text-xs font-mono">@{app.username} via {app.contactMethod}</p>
                                                     </div>
                                                     <div className="flex gap-2">
-                                                        <button onClick={() => handleApprove(app._id)} className="text-green-500 hover:text-green-400 transition-colors"><CheckIcon className="w-5 h-5"/></button>
-                                                        <button onClick={() => handleReject(app._id)} className="text-red-500 hover:text-red-400 transition-colors"><XMarkIcon className="w-5 h-5"/></button>
+                                                        <button onClick={() => handleApprove(app._id)} className="text-green-600 dark:text-green-500 hover:text-green-700 dark:hover:text-green-400 transition-colors"><CheckIcon className="w-5 h-5"/></button>
+                                                        <button onClick={() => handleReject(app._id)} className="text-red-600 dark:text-red-500 hover:text-red-700 dark:hover:text-red-400 transition-colors"><XMarkIcon className="w-5 h-5"/></button>
                                                     </div>
                                                 </div>
-                                                <p className="text-neutral-400 text-sm bg-neutral-950 p-2 border border-neutral-800">{app.description}</p>
+                                                <p className="text-neutral-600 dark:text-neutral-400 text-sm bg-neutral-50 dark:bg-neutral-950 p-2 border border-neutral-300 dark:border-neutral-800 rounded">{app.description}</p>
                                             </div>
                                         ))
                                     )}
