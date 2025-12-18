@@ -167,14 +167,14 @@ const DropZone = ({
                         <Button 
                             variant="secondary" 
                             onClick={onRemoteClick} 
-                            className="px-6 py-3 rounded-lg border-neutral-800 bg-neutral-900 text-white hover:bg-neutral-800 font-medium text-sm min-w-[140px]"
+                            className="px-6 py-3 !rounded-2xl border-neutral-800 bg-neutral-900 text-white hover:bg-neutral-800 font-medium text-sm min-w-[140px]"
                         >
                             Remote Upload
                         </Button>
                         <Button 
                             variant="primary" 
                             onClick={onFileClick} 
-                            className="px-6 py-3 rounded-lg bg-white text-black border-white hover:bg-neutral-200 hover:border-neutral-200 font-bold text-sm min-w-[140px] shadow-[0_0_20px_rgba(255,255,255,0.1)]"
+                            className="px-6 py-3 !rounded-2xl bg-neutral-300 text-black border-neutral-300 hover:bg-neutral-400 hover:border-neutral-400 font-medium text-sm min-w-[140px]"
                         >
                             Upload File
                         </Button>

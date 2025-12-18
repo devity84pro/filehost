@@ -90,7 +90,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-black border border-neutral-800 rounded-md px-4 py-3 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-sm font-mono"
+                        className="w-full bg-black border border-neutral-800 rounded-full px-4 py-3 text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-500 transition-colors text-sm font-mono"
                         placeholder="admin@voltzy.lol"
                     />
                 </div>
@@ -99,6 +99,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
                     type="submit" 
                     fullWidth
                     disabled={isLoading}
+                    className="!rounded-full"
                 >
                     {isLoading ? 'Verifying...' : 'Authenticate'}
                 </Button>
